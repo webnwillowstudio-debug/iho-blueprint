@@ -150,6 +150,51 @@ pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:10px;bord
 .modal>div{background:var(--pan);color:var(--ink);border-radius:18px;padding:24px;max-width:460px}
 .modal h2{font-size:26px;margin-bottom:8px}
 .foot{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}.foot p{margin:0;max-width:85ch}
+
+/* ===== premium layer: AYOK purple + champagne gold ===== */
+:root{--bg:light-dark(#faf7f2,#0c0811);--ink:light-dark(#1d1427,#f4eff8);--mut:light-dark(#6b5f78,#a99cb9);--pan:light-dark(#ffffff,#150f1d);--soft:light-dark(#f4eee5,#1d1527);--line:light-dark(#e6dccd,#2c2139);
+ --acc:light-dark(#94702f,#e0c189);--gold:#c9a96e;--bt:light-dark(#4b1e7b,#cbaaf0);--hd:Outfit,Inter,system-ui,sans-serif}
+body{letter-spacing:-.003em;-webkit-font-smoothing:antialiased}
+.top{background:linear-gradient(115deg,#341258,#4b1e7b 55%,#5d2a92);border-bottom:1px solid #c9a96e59;padding:16px max(4vw,16px)}
+.top h1{font-weight:500;letter-spacing:.03em;color:#f6efe4}
+.player{background:#0a0610}
+.chip{background:#0c0811b3;border:1px solid #c9a96e40;font-weight:500;letter-spacing:.02em}.chip b{color:#e8d3a4}
+.lt{font-family:var(--hd);font-weight:500;letter-spacing:.01em}.lt small{font-family:Inter,sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:11px;color:#e8d3a4}
+.chap li{letter-spacing:.04em}.chap i{background:#2a1f36;height:3px}.chap i::after{background:linear-gradient(90deg,#c9a96e,#f0dcb0)}
+h2{font-family:var(--hd);font-weight:500;letter-spacing:-.015em}
+h3{font-family:var(--hd);font-weight:500;letter-spacing:.02em}
+.kick{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.2em;font-size:11.5px;font-weight:600;color:var(--acc);margin-bottom:6px}
+.kick::before{content:"";width:28px;height:1px;background:currentColor}
+.sub{line-height:1.65}
+label{font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:600;color:var(--mut);margin:22px 0 8px}
+.seg label,.sw label,.styles label{text-transform:none;letter-spacing:0;font-size:inherit;color:var(--ink);margin:0}
+input[type=text],input[type=number]{background:var(--pan);border:1px solid var(--line);border-radius:12px;transition:border-color .2s,box-shadow .2s}
+input[type=text]:focus,input[type=number]:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 22%,transparent)}
+.seg span{height:52px;min-height:0;border:1px solid var(--line);border-radius:12px;background:var(--pan);transition:border-color .2s,background .2s}
+.seg input:checked+span,.styles input:checked+.c{background:color-mix(in srgb,var(--brand) 30%,var(--pan));border-color:var(--acc);color:var(--ink);box-shadow:inset 0 0 0 1px var(--acc)}
+.sw span{border:1px solid var(--line)}.sw input:checked+span{border-color:var(--acc);box-shadow:0 0 0 3px var(--pan),0 0 0 4px var(--acc)}
+/* style cards: all the same fixed size */
+.styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.styles input{position:absolute;opacity:0}
+.styles .c{display:flex;flex-direction:column;justify-content:space-between;height:128px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--pan);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.styles .c:hover{border-color:color-mix(in srgb,var(--gold) 60%,var(--line))}
+.styles input:focus-visible+.c{outline:3px solid var(--acc);outline-offset:2px}
+.styles i{display:flex;gap:5px}.styles em{width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1px #0000002e,0 0 0 1px #ffffff26}
+.styles .t{display:grid;gap:3px}.styles b{font:500 15px/1.25 var(--hd)}.styles small{font-size:12px;line-height:1.35;color:var(--mut)}
+@media(max-width:560px){.styles{grid-template-columns:minmax(0,1fr)}.styles .c{flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;height:76px}.styles i{flex:none}}
+/* decision panel + buttons */
+.act{background:linear-gradient(165deg,color-mix(in srgb,var(--brand) 20%,var(--pan)),var(--pan) 62%);border:1px solid color-mix(in srgb,var(--gold) 42%,transparent);border-radius:20px;box-shadow:0 24px 60px -30px #000c,inset 0 1px 0 #ffffff12}
+.q{font-family:var(--hd);font-weight:500;letter-spacing:.01em}
+.est strong{font:500 32px/1.1 var(--hd);color:var(--acc);letter-spacing:-.01em}
+.btn{border-radius:12px;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(180deg,#5c2a92,#42186d);box-shadow:inset 0 1px 0 #ffffff24,0 10px 24px -14px #4b1e7b;transition:box-shadow .2s,transform .15s}
+.btn:hover{box-shadow:inset 0 1px 0 #ffffff24,0 0 0 1px var(--gold),0 12px 26px -14px #4b1e7b}.btn:active{transform:translateY(1px)}
+.btn.w{background:linear-gradient(180deg,#ecd5a2,#c39d5c);color:#21142d;box-shadow:inset 0 1px 0 #fff6,0 12px 28px -14px #c9a96e}
+.btn.ex,.btn.gh{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.facts{background:var(--soft);border-color:var(--line);border-radius:14px}.facts dt{text-transform:uppercase;letter-spacing:.12em;font-size:11px}.facts .big dd{color:var(--acc);font-family:var(--hd);font-weight:500}
+.proc li{border:1px solid var(--line);background:var(--pan)}
+.proc li.on{background:color-mix(in srgb,var(--gold) 14%,var(--pan));border-color:color-mix(in srgb,var(--gold) 45%,transparent)}.proc li.on i{background:var(--acc);border-color:var(--acc);color:var(--pan)}
+.ok,.wait{color:var(--acc)}.run strong,.tot td.n{color:var(--acc)}
+.foot{font-size:13px;letter-spacing:.01em}
 </style>
 <main class="band"><div class="wrap pnl" id="pnl"><div id="info"></div><div class="act" id="act" aria-live="polite"></div></div></main>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-h"></div>
@@ -549,9 +594,10 @@ function setupUI(){
  $('info').innerHTML=`<p class="kick">Before we begin</p><h2>Describe your home</h2><p class="sub">The video above shows a finished house in the style you choose. When you start, it clears back to an empty plot and builds again, one approved phase at a time. Nothing is booked at this stage.</p>
  <form id="setup" novalidate><div class="two"><div><label for="f-name">House or family name</label><input id="f-name" name="name" type="text" maxlength="40" placeholder="e.g. Thanal" value="${esc(c.name)}"></div>
  <div><label for="f-area">Built-up area (sq ft)</label><input id="f-area" name="area" type="number" inputmode="numeric" min="300" max="20000" step="50" value="${esc(c.area)}"></div>
- <div><label id="l-st">Style</label><div class="seg s3" role="radiogroup" aria-labelledby="l-st">${[['lux','Modern stone &amp; charcoal'],['modern','Contemporary Kerala'],['trad','Traditional Kerala']].map(([v,t])=>`<label><input type="radio" name="style" value="${v}" ${c.style===v?'checked':''}><span>${t}</span></label>`).join('')}</div></div>
- <div><label id="l-fl">Floors</label><div class="seg" role="radiogroup" aria-labelledby="l-fl">${[1,2].map(v=>`<label><input type="radio" name="floors" value="${v}" ${+c.floors===v?'checked':''}><span>${v===1?'Single floor':'Two floors'}</span></label>`).join('')}</div></div></div>
- <label id="l-wl">Wall colour</label><div class="sw" role="radiogroup" aria-labelledby="l-wl">${WALLS.map(([v,t])=>`<label><input type="radio" name="wall" value="${v}" ${c.wall===v?'checked':''} aria-label="${t}"><span style="background:${v}"></span></label>`).join('')}</div></form>`;
+</div>
+ <label id="l-st">Style</label><div class="styles" role="radiogroup" aria-labelledby="l-st">${[['lux','Modern stone &amp; charcoal','Limestone, charcoal, black frames',['#d9d3c8','#1b1c1e']],['modern','Contemporary Kerala','White walls, slate hip roof',['#f5f3ee','#4a4c50']],['trad','Traditional Kerala','Terracotta tiles, timber gables',['#efe6d2','#a7482a']]].map(([v,t,d,sw])=>`<label><input type="radio" name="style" value="${v}" ${c.style===v?'checked':''}><span class="c"><i>${sw.map(s=>`<em style="background:${s}"></em>`).join('')}</i><span class="t"><b>${t}</b><small>${d}</small></span></span></label>`).join('')}</div>
+ <div class="two"><div><label id="l-fl">Floors</label><div class="seg" role="radiogroup" aria-labelledby="l-fl">${[1,2].map(v=>`<label><input type="radio" name="floors" value="${v}" ${+c.floors===v?'checked':''}><span>${v===1?'Single floor':'Two floors'}</span></label>`).join('')}</div></div>
+ <div><label id="l-wl">Wall colour</label><div class="sw" role="radiogroup" aria-labelledby="l-wl">${WALLS.map(([v,t])=>`<label><input type="radio" name="wall" value="${v}" ${c.wall===v?'checked':''} aria-label="${t}"><span style="background:${v}"></span></label>`).join('')}</div></div></div></form>`;
  $('act').innerHTML=`<p class="q">Phase 1 design fee for your area</p><p class="est"><strong id="est">${rs(AMT[1]())}</strong><br><small style="color:var(--mut)">Rs. 38 per sq ft × your built-up area</small></p><div class="btns"><button class="btn w" data-act="start">Start my blueprint</button></div>`;
 }
 function phaseUI(n){
