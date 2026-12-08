@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap">
 <style>
 /* VOICE: calm and cinematic — a family watching their own home being built, like a builder's showreel.
    IDEA: a video player whose chapters are the blueprint phases; each PROCEED plays the next chapter.
@@ -32,7 +32,7 @@ button{font:inherit;cursor:pointer}
 .top{background:var(--brand);color:#fff;padding:14px max(4vw,16px)}
 .top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
 .top .logo{display:block;height:clamp(18px,2vw,24px);width:auto}
-.top h1{margin:0;font-size:clamp(18px,2.2vw,24px);line-height:1.2;font-weight:500;letter-spacing:-.01em}
+.top h1{margin:0;font:600 clamp(19px,2.3vw,26px)/1.2 Outfit,Inter,system-ui,sans-serif;letter-spacing:.01em}
 </style>
 <header class="top"><div class="wrap"><img class="logo" src="assets/ayok-logo.png" width="724" height="92" alt="AYOK &amp; AYOK"><h1>Intelligent House Owner Blueprint</h1></div></header>
 
@@ -200,6 +200,7 @@ function init3D(){
  R.setPixelRatio(Math.min(devicePixelRatio,mob?1.3:1.6));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.84;
  R.shadowMap.enabled=true;R.shadowMap.type=mob?T.PCFShadowMap:T.PCFSoftShadowMap;
  host.prepend(R.domElement);
+ R.domElement.addEventListener("webglcontextlost",e=>{e.preventDefault();fail()});
  const scene=new T.Scene();scene.fog=new T.Fog(0xdde8ee,90,330);
  const cam=new T.PerspectiveCamera(36,16/9,0.1,900);
  let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
@@ -414,7 +415,7 @@ function init3D(){
   [[-7,7.2],[-5.2,7.7],[-3.1,7.1],[-8.8,8.7],[-1.2,8.6]].forEach(([x,z])=>{const g=G();at(g,box(1.2,.14,1.0,M.wood,.6,true),0,0,0);at(g,box(1.1,.3+rnd()*.2,.9,M.stoneS,1.6,true),0,.14,0);g.position.set(x,0,z);g.rotation.y=(rnd()-.5)*.5;st.add(g)});
   P('site2','pop',st,{st:.12,dur:3});
   /* cladding: limestone wing, stone base and charcoal upper floor */
-  const pt=G(),stoneM=std({map:TX.stone,roughness:.8}),darkM=std({map:TX.plaster,color:'#2b2c2f',roughness:.85}),e=.06;
+  const pt=G(),stoneM=std({map:TX.stone,roughness:.8}),darkM=std({map:TX.plaster,color:'#18191b',roughness:.9}),e=.06;
   VOL.forEach((v,i)=>{const w=v.x1-v.x0+2*e,d=v.z1-v.z0+2*e,cx=(v.x0+v.x1)/2,cz=(v.z0+v.z1)/2,sp=Math.min(4.1,v.top);
    if(!i)at(pt,box(w,v.top-.6,d,stoneM,1.6,true),cx,.6,cz);
    else{at(pt,box(w,sp-.6,d,stoneM,1.6,true),cx,.6,cz);if(v.top>sp+.05)at(pt,box(w,v.top-sp,d,darkM,1.6,true),cx,sp,cz)}
@@ -491,7 +492,7 @@ function init3D(){
   const rule={plan:h('1-1')&&!h('4-1'),holo:h('1-4')&&!h('5-4'),pegs:h('4-1')&&!h('4-6'),trench:h('4-3')&&!h('6-1'),mounds:h('4-3')&&!h('4-5'),kettal:pre||h('4-4'),fill:h('4-5')&&!h('6-1'),
    plinth:pre||h('4-6'),stacks:(h('3-4')||h('4-2'))&&!h('6-1'),truck:(h('3-4')&&!h('4-1'))||(!h('3-4')&&h('4-2')&&!h('4-3')),
    cols:pre||h('5-1'),walls:pre||h('5-2'),open:pre||h('5-3'),roof:pre||h('5-4'),scaf:h('5-1')&&!h('6-1'),site2:h('5-1')&&!h('6-1'),paint:pre||h('6-1'),garden:pre||h('6-1'),pave:pre||h('6-1'),dirt:!pre&&!h('6-1'),night:h('6-1')&&!pre};
-  for(const k in parts){const pt=parts[k];pt.tg=rule[k]?1:0;if(inst||RM){pt.p=pt.tg;show(pt)}}
+  for(const k in parts){const pt=parts[k];pt.tg=rule[k]?1:0;if(inst){pt.p=pt.tg;show(pt)}}
   let shot=pre?'pre':'start';S.keys.forEach(k=>{if(SHOT[k])shot=k});
   if(V.film&&SHOT[V.film])shot=V.film;
   aim(SHOT[shot],inst);
@@ -501,7 +502,7 @@ function init3D(){
   '4-1':[[15,12,20],[0,0,0]],'4-3':[[11,5,15],[0,0,0]],'4-4':[[-12,4.5,13],[0,0,0]],'4-6':[[16,6,18],[0,.5,0]],
   '5-1':[[23,9,23],[0,3,0]],'5-2':[[-21,8,23],[0,3.5,0]],'5-3':[[2,4.4,20],[0,3.6,0]],'5-4':[[25,15,24],[0,4,0]],'6-1':[[13,2.5,25],[0,4.4,0]]};
  const cs={p:new T.Vector3(20,6.5,28),t:new T.Vector3(0,3.4,0),fp:new T.Vector3(),ft:new T.Vector3(),tp:new T.Vector3(),tt:new T.Vector3(),k:1};
- function aim(s,inst){cs.fp.copy(cs.p);cs.ft.copy(cs.t);cs.tp.set(...s[0]);cs.tt.set(...s[1]);cs.k=inst||RM?1:0;if(cs.k===1){cs.p.copy(cs.tp);cs.t.copy(cs.tt)}}
+ function aim(s,inst){cs.fp.copy(cs.p);cs.ft.copy(cs.t);cs.tp.set(...s[0]);cs.tt.set(...s[1]);cs.k=inst?1:0;if(cs.k===1){cs.p.copy(cs.tp);cs.t.copy(cs.tt)}}
  /* loop */
  const dayTop=new T.Color('#3d86d1'),nTop=new T.Color('#1a1d44'),dayHor=new T.Color('#e8f1f4'),nHor=new T.Color('#f2a06a'),dayB=new T.Color('#c9d8d0'),nB=new T.Color('#3a3040');
  const fogD=new T.Color('#dde8ee'),fogN=new T.Color('#4a3a52'),sunD=new T.Color('#fff1db'),sunN=new T.Color('#ff9a5a');
@@ -516,9 +517,9 @@ function init3D(){
   skyU.top.value.copy(dayTop).lerp(nTop,n);skyU.hor.value.copy(dayHor).lerp(nHor,n);skyU.bot.value.copy(dayB).lerp(nB,n);scene.fog.color.copy(fogD).lerp(fogN,n);
   sun.intensity=2.0-1.6*n;sun.color.copy(sunD).lerp(sunN,n);sun.position.set(32-50*n,46-36*n,30);hemi.intensity=.35-.15*n;cloudM.emissiveIntensity=.35-.25*n;
   M.glass.emissiveIntensity=2.2*n;M.lamp.emissiveIntensity=.15+3*n;porch.intensity=2.2*n;R.toneMappingExposure=.84-.1*n;
-  const asp=cam.aspect,k=asp<.9?1.42:asp<1.3?1.2:1;const a=Math.sin(tm*.08)*.07;
+  const asp=cam.aspect,k=asp<.9?1.42:asp<1.3?1.2:1;const a=RM?0:Math.sin(tm*.08)*.07;
   tmp.copy(cs.p).sub(cs.t).multiplyScalar(k);const x=tmp.x*Math.cos(a)-tmp.z*Math.sin(a),z=tmp.x*Math.sin(a)+tmp.z*Math.cos(a);
-  cam.position.set(cs.t.x+x,cs.t.y+tmp.y+Math.sin(tm*.13)*.15,cs.t.z+z);cam.lookAt(cs.t);
+  cam.position.set(cs.t.x+x,cs.t.y+tmp.y+(RM?0:Math.sin(tm*.13)*.15),cs.t.z+z);cam.lookAt(cs.t);
   R.render(scene,cam)}
  Object.assign(V,{ok:true,build,state});
  build();requestAnimationFrame(frame);$('load').remove();setTimeout(scenery,60);
@@ -587,7 +588,7 @@ async function play(n,fast){
   if(my!==tok)return false;
   if(!S.keys.includes(k))S.keys.push(k);
   setCap(capFor(k));scene();if(!fast){ui()}else chapters();
-  await wait(RM?400:(fast?2400:3200));
+  await wait(fast?2400:3200);
  }
  if(my!==tok)return false;
  if(!fast){busy=false;S.acc[n]=true;save();ui()}
