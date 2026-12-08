@@ -8,17 +8,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
 /* VOICE: calm and cinematic — a family watching their own home being built, like a builder's showreel.
    IDEA: a video player whose chapters are the blueprint phases; each PROCEED plays the next chapter.
    PICTURE: a real-time 3D Kerala house on a palm-fringed plot, camera gliding as laterite, walls and tiles go up.
-   COLOUR and TYPE: AYOK purple #5b2a86 for brand and actions, near-black player, terracotta accent; Poppins.
+   COLOUR and TYPE: AYOK purple #4b1e7b for brand and actions, near-black player, terracotta accent; Inter.
    LAYOUT: slim brand bar, full-width player with chapter bar, then the phase panel: details left, decision right. */
-:root{color-scheme:light dark;--bg:light-dark(#fbf9fd,#120b19);--ink:light-dark(#22132f,#f2ebf8);--mut:light-dark(#66567a,#b9a9c9);--brand:#5b2a86;--bt:light-dark(#5b2a86,#c39be8);--pan:light-dark(#ffffff,#1d1428);--soft:light-dark(#f1e9f8,#281c35);--line:light-dark(#ddcfea,#3b2a4c);--acc:light-dark(#b24b24,#ef8a5f)}
+:root{color-scheme:light dark;--bg:light-dark(#fbf9fd,#120b19);--ink:light-dark(#22132f,#f2ebf8);--mut:light-dark(#66567a,#b9a9c9);--brand:#4b1e7b;--bt:light-dark(#4b1e7b,#c39be8);--pan:light-dark(#ffffff,#1d1428);--soft:light-dark(#f1e9f8,#281c35);--line:light-dark(#ddcfea,#3b2a4c);--acc:light-dark(#b24b24,#ef8a5f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
 .wrap{max-width:1320px;margin:0 auto}
 button{font:inherit;cursor:pointer}
@@ -30,28 +30,28 @@ button{font:inherit;cursor:pointer}
 
 <style>
 .top{background:var(--brand);color:#fff;padding:14px max(4vw,16px)}
-.top .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between}
-.top h1{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;font-weight:700}
-.top span{color:#dcc8f0;font-size:14px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.top .logo{display:block;height:clamp(18px,2vw,24px);width:auto}
+.top h1{margin:0;font-size:clamp(18px,2.2vw,24px);line-height:1.2;font-weight:500;letter-spacing:-.01em}
 </style>
-<header class="top"><div class="wrap"><h1>Intelligent House Owner Blueprint</h1><span>An AYOK &amp; AYOK Initiative</span></div></header>
+<header class="top"><div class="wrap"><img class="logo" src="assets/ayok-logo.png" width="724" height="92" alt="AYOK &amp; AYOK"><h1>Intelligent House Owner Blueprint</h1></div></header>
 
 <style>
 .player{background:#0e0913;padding:0 0 14px}
 .vid{position:relative;width:100%;max-width:1600px;margin:0 auto;aspect-ratio:16/9;max-height:76vh;min-height:340px;overflow:hidden;background:#1a2230;color:#fff}
 .vid canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 60%,#0008 100%),linear-gradient(#0006,transparent 18%,transparent 70%,#000a)}
-.chip{position:absolute;top:16px;left:16px;background:#0009;backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px;font-size:14px;font-weight:700}
+.chip{position:absolute;top:16px;left:16px;background:#0009;backdrop-filter:blur(6px);padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600}
 .chip b{color:#f0c36a}
-.lt{position:absolute;left:clamp(14px,3vw,40px);bottom:clamp(14px,3vw,34px);right:14px;margin:0;font-size:clamp(17px,2vw,26px);font-weight:700;line-height:1.25;text-shadow:0 2px 12px #000c;max-width:30ch;transition:opacity .5s}
-.lt small{display:block;font-size:.55em;font-weight:600;color:#e7dcf2;letter-spacing:0}
+.lt{position:absolute;left:clamp(14px,3vw,40px);bottom:clamp(14px,3vw,34px);right:14px;margin:0;font-size:clamp(17px,2vw,26px);font-weight:600;line-height:1.25;text-shadow:0 2px 12px #000c;max-width:30ch;transition:opacity .5s}
+.lt small{display:block;font-size:.55em;font-weight:500;color:#e7dcf2;letter-spacing:0}
 .ov{position:absolute;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .6s,transform .6s;pointer-events:none}
 .ov.on{opacity:1;transform:none}
-.stamp{right:7%;top:14%;transform:rotate(-10deg) scale(1.4);border:4px solid #e2613a;color:#e2613a;background:#fff2;border-radius:14px;padding:8px 16px;font-weight:700;font-size:clamp(15px,1.8vw,22px);text-align:center;line-height:1.15}
+.stamp{right:7%;top:14%;transform:rotate(-10deg) scale(1.4);border:4px solid #e2613a;color:#e2613a;background:#fff2;border-radius:14px;padding:8px 16px;font-weight:600;font-size:clamp(15px,1.8vw,22px);text-align:center;line-height:1.15}
 .stamp.on{transform:rotate(-10deg) scale(1)}
 .stamp.g{border-color:#4ec26b;color:#4ec26b;top:34%;right:12%;transform:rotate(7deg) scale(1.4)}.stamp.g.on{transform:rotate(7deg) scale(1)}
 .bub{left:5%;top:16%;display:grid;gap:10px}
-.bub span{background:#fff;color:#3b1c5a;padding:10px 16px;border-radius:16px 16px 16px 4px;font-weight:700;width:max-content}
+.bub span{background:#fff;color:#3b1c5a;padding:10px 16px;border-radius:16px 16px 16px 4px;font-weight:600;width:max-content}
 .bub span+span{background:var(--brand);color:#fff;border-radius:16px 16px 4px 16px;margin-left:40px}
 .gfx{right:16px;top:16px;width:min(300px,44%);background:#ffffffeb;color:#2a1640;border-radius:14px;padding:14px 16px}
 .gfx h4{margin:0 0 8px;font-size:16px}
@@ -61,14 +61,14 @@ button{font:inherit;cursor:pointer}
 .gfx .r.on i::after{transform:none}.gfx .r:last-child i::after{background:#b24b24}
 .gfx svg{width:100%;height:auto;display:block}
 .gfx .ln{stroke-dasharray:400;stroke-dashoffset:400;transition:stroke-dashoffset 1.6s ease}.gfx.drawn .ln{stroke-dashoffset:0}
-.gfx .rr{margin:8px 0 0;font-size:13px;font-weight:700;opacity:0;transition:opacity .6s}.gfx.rr-on .rr{opacity:1}
-.badge{right:16px;bottom:22%;background:#fff;color:var(--brand);font-weight:700;padding:10px 16px;border-radius:12px;border:2px solid var(--brand)}
-.load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:#1a2230;font-weight:600}.load span{width:34px;height:34px;border-radius:50%;border:3px solid #ffffff33;border-top-color:#c39be8;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.gfx .rr{margin:8px 0 0;font-size:13px;font-weight:600;opacity:0;transition:opacity .6s}.gfx.rr-on .rr{opacity:1}
+.badge{right:16px;bottom:22%;background:#fff;color:var(--brand);font-weight:600;padding:10px 16px;border-radius:12px;border:2px solid var(--brand)}
+.load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;background:#1a2230;font-weight:500}.load span{width:34px;height:34px;border-radius:50%;border:3px solid #ffffff33;border-top-color:#c39be8;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .fail{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px;background:#1a1222}
 .fail.on{display:grid}
 @media(max-width:700px){.vid{aspect-ratio:auto;height:54svh;min-height:300px;max-height:none}.chip{top:10px;left:10px;font-size:12px;padding:5px 10px}.lt{font-size:17px;left:12px;bottom:12px;max-width:none}.gfx{width:auto;left:10px;right:10px;top:42px;padding:10px 12px}.gfx h4{font-size:14px;margin-bottom:4px}.gfx .r{font-size:11.5px;grid-template-columns:6.8em minmax(0,1fr);margin:3px 0}.gfx .rr{font-size:12px}.bub{top:46px;left:10px}.bub span{font-size:14px;padding:8px 12px}.stamp{font-size:14px;padding:6px 12px;top:44px}.stamp.g{top:44px}.badge{bottom:auto;top:44px;right:10px;font-size:14px}}
 .chap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:1600px;margin:0 auto;padding:12px max(2vw,12px) 0;list-style:none}
-.chap li{font-size:13px;color:#a99bb8;font-weight:600}
+.chap li{font-size:13px;color:#a99bb8;font-weight:500}
 .chap i{display:block;height:5px;border-radius:3px;background:#3a2c48;margin-bottom:6px;overflow:hidden}
 .chap i::after{content:"";display:block;height:100%;width:var(--f,0%);background:#c39be8;transition:width .8s}
 .chap .cur{color:#fff}.chap .dn{color:#d8c8e8}
@@ -82,7 +82,7 @@ button{font:inherit;cursor:pointer}
     <div class="ov stamp g" id="st2">Final drawing<br>approved</div>
     <div class="ov bub" id="bub"><span>Your ideas</span><span>Architect's advice</span></div>
     <div class="ov gfx" id="boq"><h4>Bill of Quantity</h4><div id="boqr"></div></div>
-    <div class="ov gfx" id="trd"><h4>Material price trends</h4><svg viewBox="0 0 260 110"><path d="M10 100H250M10 10V100" stroke="#cbb9dc" stroke-width="2"/><path class="ln" d="M14 88L60 70L96 80L140 52L180 60L246 22" fill="none" stroke="#b24b24" stroke-width="4" stroke-linejoin="round"/><path class="ln" d="M14 60L60 66L96 58L140 74L180 70L246 80" fill="none" stroke="#5b2a86" stroke-width="3" stroke-dasharray="6 5"/></svg><p class="rr">Risk-reward weighed: buy steel and cement now</p></div>
+    <div class="ov gfx" id="trd"><h4>Material price trends</h4><svg viewBox="0 0 260 110"><path d="M10 100H250M10 10V100" stroke="#cbb9dc" stroke-width="2"/><path class="ln" d="M14 88L60 70L96 80L140 52L180 60L246 22" fill="none" stroke="#b24b24" stroke-width="4" stroke-linejoin="round"/><path class="ln" d="M14 60L60 66L96 58L140 74L180 70L246 80" fill="none" stroke="#4b1e7b" stroke-width="3" stroke-dasharray="6 5"/></svg><p class="rr">Risk-reward weighed: buy steel and cement now</p></div>
     <div class="ov badge" id="nosign">Buy as you build</div>
     <p class="lt" id="lt"></p>
     <div class="load" id="load"><span></span>Loading your 3D home…</div>
@@ -95,41 +95,41 @@ button{font:inherit;cursor:pointer}
 .pnl{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
 @media(max-width:900px){.pnl{grid-template-columns:minmax(0,1fr)}.pnl:not(.su) .act{order:-1}}
 @media(max-width:600px){.band{padding:18px 14px}.top h1{font-size:19px}.top span{font-size:12.5px}h2{font-size:26px}.act{padding:16px}.btn{font-size:15px;padding:10px}.facts{margin:14px 0}.facts dd{font-size:15px}.proc li{font-size:14px}.q{font-size:16px}}
-.kick{margin:0;color:var(--bt);font-weight:700;font-size:15px}
+.kick{margin:0;color:var(--bt);font-weight:600;font-size:15px}
 h2{margin:2px 0 0;font-size:clamp(28px,3.2vw,40px);line-height:1.08}
 .sub{margin:6px 0 0;color:var(--mut);max-width:60ch}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:18px 0;background:var(--soft);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .facts div{padding:10px 12px;box-shadow:1px 1px 0 var(--line)}
-.facts dt{font-size:13px;color:var(--mut)}.facts dd{margin:0;font-weight:700}
+.facts dt{font-size:13px;color:var(--mut)}.facts dd{margin:0;font-weight:600}
 .facts .big dd{color:var(--acc);font-size:19px}
 h3{font-size:16px;margin:0 0 8px}
 .proc{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .proc li{display:flex;gap:8px;align-items:center;padding:6px 12px 6px 6px;border-radius:999px;background:var(--soft);transition:background .4s;font-size:15px}
-.proc li i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);font-style:normal;font-size:13px;font-weight:700;color:var(--mut)}
+.proc li i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);font-style:normal;font-size:13px;font-weight:600;color:var(--mut)}
 .proc li.on{background:color-mix(in srgb,var(--bt) 18%,var(--pan))}
 .proc li.on i{background:var(--bt);border-color:var(--bt);color:var(--pan)}
 .proc small{color:var(--mut)}
 details{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:0 14px}
-summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
 .scope{columns:2 220px;margin:0 0 10px;padding-left:22px;font-size:15px}
 .note{font-size:14px;color:var(--mut);margin:0 0 12px}
 .act{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.2vw,26px)}
-.q{font-weight:700;margin:0 0 12px;font-size:17px}
+.q{font-weight:600;margin:0 0 12px;font-size:17px}
 .btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.btn{min-height:52px;border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:16px;color:#fff;background:var(--brand)}
+.btn{min-height:52px;border:0;border-radius:10px;padding:10px 14px;font-weight:600;font-size:16px;color:#fff;background:var(--brand)}
 .btn.ex{background:#8c8a98}.btn.gh{background:transparent;color:var(--bt);border:2px solid var(--line)}
 .btn.w{grid-column:1/-1}
 .hint{font-size:14px;color:var(--mut);margin:8px 0 0}
-.ok{display:flex;gap:10px;align-items:center;margin:0 0 12px;font-weight:700;color:var(--bt)}
-.wait{margin:0;font-weight:700;color:var(--bt)}
+.ok{display:flex;gap:10px;align-items:center;margin:0 0 12px;font-weight:600;color:var(--bt)}
+.wait{margin:0;font-weight:600;color:var(--bt)}
 .run{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}.run strong{color:var(--acc);font-size:18px;white-space:nowrap}
-label{display:block;font-weight:700;margin:14px 0 6px}
+label{display:block;font-weight:600;margin:14px 0 6px}
 input[type=text],input[type=number]{width:100%;min-height:48px;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
 @media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
 .seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .seg.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.seg label,.sw label{margin:0;font-weight:600}
+.seg label,.sw label{margin:0;font-weight:500}
 .seg input,.sw input{position:absolute;opacity:0}
 .seg span{display:grid;place-items:center;min-height:46px;border-radius:10px;border:2px solid var(--line);text-align:center;padding:6px;line-height:1.2}
 .seg input:checked+span{border-color:var(--brand);background:var(--brand);color:#fff}
@@ -140,11 +140,11 @@ input[type=text],input[type=number]{width:100%;min-height:48px;font:inherit;font
 .est strong{color:var(--acc);font-size:22px;white-space:nowrap}
 table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:15px}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--mut);font-weight:600}
+th{font-size:13px;color:var(--mut);font-weight:500}
 td.n,th.n{text-align:right;white-space:nowrap}
-.tot td{font-weight:700;border-bottom:0}.tot td.n{color:var(--acc);font-size:18px}
+.tot td{font-weight:600;border-bottom:0}.tot td.n{color:var(--acc);font-size:18px}
 pre{white-space:pre-wrap;font-size:13px;background:var(--soft);padding:10px;border-radius:10px}
-@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}.tot td,.stack td.h{padding-inline-start:0;font-weight:700}.tot td::before,.stack td.h::before{display:none}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut)}.stack td:empty{display:none}.tot td,.stack td.h{padding-inline-start:0;font-weight:600}.tot td::before,.stack td.h::before{display:none}}
 .modal{position:fixed;inset:0;background:#120a1acc;display:none;place-items:center;padding:16px;z-index:9}
 .modal.open{display:grid}
 .modal>div{background:var(--pan);color:var(--ink);border-radius:18px;padding:24px;max-width:460px}
@@ -244,9 +244,9 @@ function init3D(){
  /* stone-and-charcoal style */
  TX.stone=tx(cv(512,512,(x,w,h)=>{x.fillStyle='#a8a194';x.fillRect(0,0,w,h);for(let r=0;r<4;r++)for(let c=0;c<2;c++){const v=rnd()*14-7|0;x.fillStyle=`rgb(${204+v},${198+v},${187+v})`;x.fillRect(c*256+2,r*128+2,252,124)}spk(x,w,h,['#bdb6a9','#d9d3c8','#c4bdb0','#e2ddd3'],6000,2)}));
  TX.wire=tx(cv(64,64,(x,w,h)=>{x.strokeStyle='#c9ced3';x.lineWidth=3;for(let i=0;i<=64;i+=16){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(w,i);x.stroke()}}),12,8);
- const signC=cv(256,384,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.strokeStyle='#111';x.lineWidth=6;x.strokeRect(6,6,w-12,h-12);x.fillStyle='#111';x.textAlign='center';x.font='700 30px Poppins,sans-serif';x.fillText('CONSTRUCTION',w/2,52);x.fillText('SITE',w/2,86);
-  ['#2f8a3a','#2f8a3a','#2f8a3a','#2f8a3a'].forEach((cc,i)=>{x.fillStyle=cc;x.beginPath();x.arc(46+i*55,140,22,0,6.283);x.fill()});x.fillStyle='#111';x.font='700 30px Poppins,sans-serif';x.fillText('SAFETY GEAR',w/2,220);x.fillText('MUST BE WORN',w/2,256);x.fillText('ON THIS SITE',w/2,292)});
- const dangC=cv(256,160,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#d3202a';x.fillRect(0,0,w,70);x.fillStyle='#fff';x.textAlign='center';x.font='800 50px Poppins,sans-serif';x.fillText('DANGER',w/2,54);x.fillStyle='#111';x.font='700 30px Poppins,sans-serif';x.fillText('KEEP OUT',w/2,122)});
+ const signC=cv(256,384,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.strokeStyle='#111';x.lineWidth=6;x.strokeRect(6,6,w-12,h-12);x.fillStyle='#111';x.textAlign='center';x.font='600 30px Inter,sans-serif';x.fillText('CONSTRUCTION',w/2,52);x.fillText('SITE',w/2,86);
+  ['#2f8a3a','#2f8a3a','#2f8a3a','#2f8a3a'].forEach((cc,i)=>{x.fillStyle=cc;x.beginPath();x.arc(46+i*55,140,22,0,6.283);x.fill()});x.fillStyle='#111';x.font='600 30px Inter,sans-serif';x.fillText('SAFETY GEAR',w/2,220);x.fillText('MUST BE WORN',w/2,256);x.fillText('ON THIS SITE',w/2,292)});
+ const dangC=cv(256,160,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#d3202a';x.fillRect(0,0,w,70);x.fillStyle='#fff';x.textAlign='center';x.font='700 50px Inter,sans-serif';x.fillText('DANGER',w/2,54);x.fillStyle='#111';x.font='600 30px Inter,sans-serif';x.fillText('KEEP OUT',w/2,122)});
  Object.assign(M,{stoneS:std({map:TX.stone,roughness:.8}),alu:std({color:'#1b1c1e',roughness:.35,metalness:.4}),scafY:std({color:'#e3a21a',roughness:.45,metalness:.3}),plank:std({color:'#b99a6b',roughness:.9}),
   wire:std({map:TX.wire,alphaTest:.4,side:T.DoubleSide,metalness:.5,roughness:.5}),fblue:std({color:'#2a6fc4',roughness:.5,metalness:.2}),garage:std({color:'#9b7f5e',map:TX.wood,roughness:.8}),
   sign:new T.MeshStandardMaterial({map:tx(signC)}),dang:new T.MeshStandardMaterial({map:tx(dangC)})});
@@ -338,7 +338,7 @@ function init3D(){
   [[0,10.5,26,10],[0,30,8,30]].forEach(([x,z,w,d])=>{const g=new T.PlaneGeometry(w,d);g.attributes.uv.array.forEach((v,i,a)=>a[i]=v*(i%2?d:w)/4.8);const m=new T.Mesh(g,pvM);m.rotation.x=-Math.PI/2;m.position.set(x,.03,z);m.receiveShadow=true;pv.add(m)});
   P('pave','fade',pv,{mats:[pvM],dur:2.4});
   /* name board */
-  const sc_=cv(512,160,(x,w,h)=>{x.fillStyle='#5b2a86';x.fillRect(0,0,w,h);x.fillStyle='#f0c36a';x.fillRect(0,h-14,w,14);x.fillStyle='#fff';x.font='600 62px Poppins,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText((c.name||'').trim().slice(0,18)||'Your home',w/2,h/2-6)});
+  const sc_=cv(512,160,(x,w,h)=>{x.fillStyle='#4b1e7b';x.fillRect(0,0,w,h);x.fillStyle='#f0c36a';x.fillRect(0,h-14,w,14);x.fillStyle='#fff';x.font='600 62px Inter,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText((c.name||'').trim().slice(0,18)||'Your home',w/2,h/2-6)});
   const sb=G();at(sb,box(3.2,1,.12,new T.MeshStandardMaterial({map:tx(sc_)})),0,1.6,0);[-1.3,1.3].forEach(x=>at(sb,box(.1,1.6,.1,M.wood),x,.8,-.05));sb.position.set(-11.5,0,12.5);sb.rotation.y=.4;house.add(sb);
   /* phase 1: plan lines */
   const pl=G(),ln=(x0,z0,x1,z1)=>{const L=Math.hypot(x1-x0,z1-z0),m=new T.Mesh(new T.BoxGeometry(L,.03,.1),M.line);m.position.set((x0+x1)/2,.06,(z0+z1)/2);m.rotation.y=-Math.atan2(z1-z0,x1-x0);pl.add(m)};
@@ -555,7 +555,7 @@ function setupUI(){
 }
 function phaseUI(n){
  const p=PH[n-1],acc=S.acc[n],cnt=S.keys.filter(k=>k.startsWith(n+'-')&&k!=='3-0').length;
- const budget=n===1?`${p.budget}<br><small style="color:var(--mut);font-weight:600">≈ ${rs(AMT[1]())} for ${(+S.cfg.area).toLocaleString('en-IN')} sq ft</small>`:p.budget;
+ const budget=n===1?`${p.budget}<br><small style="color:var(--mut);font-weight:500">≈ ${rs(AMT[1]())} for ${(+S.cfg.area).toLocaleString('en-IN')} sq ft</small>`:p.budget;
  const facts=[['Budget',budget,1],['Time',p.time||'To be confirmed'],['Responsible',p.resp],['Support',p.sup],p.con&&['Consult',p.con],['Report',p.rep]].filter(Boolean);
  const st=s=>Array.isArray(s)?`<span>${s[0]} <small>· ${s[1]}</small></span>`:`<span>${s}</span>`;
  $('info').innerHTML=`<p class="kick">Phase ${n} of 5</p><h2>${p.name}</h2>${p.sub?`<p class="sub">${p.sub}</p>`:''}
